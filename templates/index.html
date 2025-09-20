@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NewsHub</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f4; margin: 0; }
+        header, footer { background: #333; color: #fff; padding: 15px 0; text-align: center; }
+        nav { background: #444; display: flex; justify-content: center; }
+        nav a { color: white; padding: 10px 20px; text-decoration: none; }
+        nav a:hover { background: #666; }
+        .container { display: flex; padding: 20px; }
+        .main { flex: 3; margin-right: 20px; }
+        .article { background: white; padding: 15px; margin-bottom: 20px; border-radius: 5px; }
+        .sidebar { flex: 1; background: white; padding: 15px; border-radius: 5px; height: fit-content; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📰 ShowMeBrief</h1>
+    <p>Live News from Around the World</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="#">Technology</a>
+    <a href="#">Sports</a>
+    <a href="#">Business</a>
+</nav>
+
+<div class="container">
+    <div class="main">
+        {% for article in articles %}
+            <div class="article">
+                <h2>{{ article.title }}</h2>
+                <p><small>{{ article.publishedAt[:10] }} | {{ article.source.name }}</small></p>
+                <p>{{ article.description }}</p>
+                <a href="{{ article.url }}" target="_blank">Read more</a>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="sidebar">
+        <h3>Categories</h3>
+        <ul>
+            <li><a href="#">World News</a></li>
+            <li><a href="#">Technology</a></li>
+            <li><a href="#">Health</a></li>
+            <li><a href="#">Politics</a></li>
+        </ul>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2025 NewsHub. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
