@@ -3,7 +3,7 @@ import requests
 
 app = Flask(__name__)
 
-#  #Replace this with your actual API key
+#  #clsReplace this with your actual API key
 NEWS_API_KEY = '7233e5f917414089aa526ffbd1a1d116'
 
 def get_news():
