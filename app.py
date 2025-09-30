@@ -2,7 +2,7 @@ from flask import Flask, render_template
 import requests
 
 app = Flask(__name__)
-
+# ntk
 #  #clsReplace this with your actual API key
 NEWS_API_KEY = '7233e5f917414089aa526ffbd1a1d116'
 
